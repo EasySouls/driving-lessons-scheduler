@@ -68,6 +68,8 @@ export async function GET(req: NextRequest) {
       },
     );
 
+    console.log(res);
+
     if (!res.ok) throw new Error('Calendar not found');
 
     const data = await res.json();
