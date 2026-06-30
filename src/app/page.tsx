@@ -47,6 +47,7 @@ import {
   Info,
   Check,
 } from 'lucide-react';
+import { downloadICS } from '@/lib/calendar';
 
 const daysOfWeek = [
   'Monday',
@@ -295,9 +296,11 @@ export default function DrivingScheduler() {
     setHasGenerated(true);
   };
 
-  const downloadICS = () => {
+  const handleDownloadICS = () => {
     if (!weekStartDate)
       return alert("Please select a 'Week Starting Date' first.");
+
+    downloadICS(scheduleResult, weekStartDate);
     let ics = 'BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//DrivingScheduler//EN\n';
     scheduleResult.forEach((lesson) => {
       const startDt = getExactDate(weekStartDate, lesson.day, lesson.start);
@@ -380,6 +383,7 @@ export default function DrivingScheduler() {
                 type='time'
                 value={globalEnd}
                 onChange={(e) => setGlobalEnd(e.target.value)}
+                className='text-primary'
               />
             </div>
           </div>
@@ -576,7 +580,7 @@ export default function DrivingScheduler() {
                       if (lessonsForDay.length === 0) return null;
                       return (
                         <div key={day} className='space-y-3'>
-                          <h3 className='font-semibold text-primary border-b border-slate-700 pb-2 uppercase tracking-wider'>
+                          <h3 className='font-semibold text-secondary border-b border-slate-700 pb-2 uppercase tracking-wider'>
                             {day}
                           </h3>
                           {lessonsForDay.map((lesson, idx) => (
@@ -601,7 +605,7 @@ export default function DrivingScheduler() {
                     <Button
                       variant='secondary'
                       className='w-full'
-                      onClick={downloadICS}
+                      onClick={handleDownloadICS}
                     >
                       <Download className='w-4 h-4 mr-2' /> Download Calendar
                       (.ics)

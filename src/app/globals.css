@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -128,3 +128,21 @@
     @apply font-sans;
   }
 }
+
+/* Force the clock icon to appear on time inputs */
+input[type='time']::-webkit-calendar-picker-indicator {
+  display: block !important;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+input[type='time']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Optional: If you ever add a Dark Mode to your app, 
+   this makes the black clock icon turn white so you can see it */
+/* .dark input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+} */
